@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Loan Search System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🚗 Vehicle Loan Search System</h1>
+        <p>Search through vehicle loan PDFs across all banks</p>
+    </header>
+
+    <div class="search-section">
+        <div class="input-group">
+            <label for="folderPath">Loan Folder Path (optional):</label>
+            <input type="text" id="folderPath" placeholder="Leave empty to use Desktop/Loan">
+        </div>
+
+        <div class="input-group">
+            <label for="searchTerm">Search Term:</label>
+            <input type="text" id="searchTerm" placeholder="e.g., MH12AB1234, 1234, loan amount, EMI">
+        </div>
+
+        <button id="searchBtn" onclick="performSearch()">🔍 Search PDFs</button>
+    </div>
+
+    <div class="upload-section">
+        <h3>📁 Upload Your Loan PDFs</h3>
+        <p>Select your entire Loan folder with all bank subfolders</p>
+
+        <div class="upload-controls">
+            <input type="file" id="folderUpload" webkitdirectory multiple accept=".pdf" style="display: none;">
+            <button id="selectFolderBtn" onclick="selectFolder()">📂 Select Loan Folder</button>
+            <button id="uploadBtn" onclick="uploadFolder()" disabled>⬆️ Upload PDFs</button>
+            <button id="clearBtn" onclick="clearUploads()" style="display: none;">🗑️ Clear Uploads</button>
+        </div>
+
+        <div id="uploadStatus" style="display: none;"></div>
+        <div id="uploadProgress" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="progressText">0%</span>
+        </div>
+    </div>
+
+    <div class="stats-section" id="statsSection" style="display: none;">
+        <h3>📊 Folder Statistics</h3>
+        <div id="statsContent"></div>
+    </div>
+
+    <div class="results-section" id="resultsSection" style="display: none;">
+        <h3>📄 Search Results</h3>
+        <div id="resultsCount"></div>
+        <div id="resultsContent"></div>
+    </div>
+
+    <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Searching through PDFs...</p>
+    </div>
+
+    <div class="error" id="error" style="display: none;"></div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

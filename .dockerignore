@@ -1,0 +1,8 @@
+target/
+.git/
+.gitignore
+README.md
+.DS_Store
+node_modules/
+*.log
+.mvn/wrapper/maven-wrapper.jar
