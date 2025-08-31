@@ -174,10 +174,8 @@ async function clearUploads() {
 // ========================================
 async function loadFolderStats() {
     try {
-        const folderPath = document.getElementById('folderPath').value.trim();
-        const url = folderPath ?
-            `${API_BASE_URL}/folder-stats?folderPath=${encodeURIComponent(folderPath)}` :
-            `${API_BASE_URL}/folder-stats`;
+        // Remove folderPath input dependency since it's hidden now
+        const url = `${API_BASE_URL}/folder-stats`;
 
         console.log('📊 Loading folder stats from:', url);
 
@@ -230,7 +228,8 @@ function displayFolderStats(stats) {
 // ========================================
 async function performSearch() {
     const searchTerm = document.getElementById('searchTerm').value.trim();
-    const folderPath = document.getElementById('folderPath').value.trim();
+    // Always use empty folderPath since we removed the input
+    const folderPath = '';
 
     if (!searchTerm) {
         showError('Please enter a search term');
@@ -281,25 +280,25 @@ function displaySearchResults(results, searchTerm) {
         resultsContent.innerHTML = `
             <div class="no-results">
                 <h3>🔍 No matches found</h3>
-                <p>No PDFs contain the search term: "<strong>${searchTerm}</strong>"</p>
+                <p>No documents contain the search term: "<strong>${searchTerm}</strong>"</p>
                 <p>Try searching with:</p>
                 <ul style="text-align: left; display: inline-block; margin-top: 10px;">
                     <li>Vehicle registration number (e.g., MH12AB1234)</li>
                     <li>Last 4 digits of registration (e.g., 1234)</li>
                     <li>Loan amount or EMI amount</li>
-                    <li>Bank name or loan application number</li>
+                    <li>Document numbers or reference IDs</li>
                 </ul>
             </div>
         `;
         resultsCount.innerHTML = `Found 0 results for "<strong>${searchTerm}</strong>"`;
     } else {
         const totalMatches = results.reduce((sum, result) => sum + result.matchCount, 0);
-        resultsCount.innerHTML = `Found <strong>${totalMatches}</strong> matches in <strong>${results.length}</strong> PDFs for "<strong>${searchTerm}</strong>" (showing first occurrence per PDF)`;
+        resultsCount.innerHTML = `Found <strong>${totalMatches}</strong> matches in <strong>${results.length}</strong> documents for "<strong>${searchTerm}</strong>" (showing first occurrence per document)`;
 
         resultsContent.innerHTML = results.map((result, index) => {
             const moreText = result.matchCount > 1 ?
                 `<div style="margin-top: 10px; color: #667eea; font-style: italic;">
-                    💡 ${result.matchCount - 1} more occurrence${result.matchCount > 2 ? 's' : ''} found in this PDF
+                    💡 ${result.matchCount - 1} more occurrence${result.matchCount > 2 ? 's' : ''} found in this document
                 </div>` : '';
 
             return `
@@ -315,7 +314,7 @@ function displaySearchResults(results, searchTerm) {
                         <div class="file-path">📍 ${result.filePath}</div>
                         <div class="pdf-actions">
                             <button class="open-pdf-btn" onclick="openPdf('${result.filePath.replace(/\\/g, '\\\\')}')">
-                                📖 Open PDF
+                                📖 Open Document
                             </button>
                             <button class="download-pdf-btn" onclick="downloadPdf('${result.filePath.replace(/\\/g, '\\\\')}', '${result.fileName}')">
                                 ⬇️ Download

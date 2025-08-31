@@ -3,38 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle Loan Search System</title>
+    <title>Documents Search System</title>
+
+    <!-- Emoji Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔍</text></svg>">
+
     <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 <div class="container">
     <header>
-        <h1>🚗 Vehicle Loan Search System</h1>
-        <p>Search through vehicle loan PDFs across all banks</p>
+        <h1>📄 Documents Search System</h1>
+        <p>Developed for Radhika Express Service 🚚, to search through multiple documents efficiently</p>
     </header>
 
     <div class="search-section">
-        <div class="input-group">
-            <label for="folderPath">Loan Folder Path (optional):</label>
-            <input type="text" id="folderPath" placeholder="Leave empty to use Desktop/Loan">
-        </div>
+        <!-- REMOVED: Loan Folder Path section -->
 
         <div class="input-group">
             <label for="searchTerm">Search Term:</label>
-            <input type="text" id="searchTerm" placeholder="e.g., MH12AB1234, 1234, loan amount, EMI">
+            <input type="text" id="searchTerm" placeholder="e.g., MH12AB1234, 1234, loan amount, EMI, document number">
         </div>
 
-        <button id="searchBtn" onclick="performSearch()">🔍 Search PDFs</button>
+        <button id="searchBtn" onclick="performSearch()">🔍 Search Documents</button>
     </div>
 
+    <!-- Hidden folder path input (for backend compatibility) -->
+    <input type="hidden" id="folderPath" value="">
+
     <div class="upload-section">
-        <h3>📁 Upload Your Loan PDFs</h3>
-        <p>Select your entire Loan folder with all bank subfolders</p>
+        <h3>📁 Upload Your Documents</h3>
+        <p>Select your entire document folder with all subfolders</p>
 
         <div class="upload-controls">
             <input type="file" id="folderUpload" webkitdirectory multiple accept=".pdf" style="display: none;">
-            <button id="selectFolderBtn" onclick="selectFolder()">📂 Select Loan Folder</button>
-            <button id="uploadBtn" onclick="uploadFolder()" disabled>⬆️ Upload PDFs</button>
+            <button id="selectFolderBtn" onclick="selectFolder()">📂 Select Document Folder</button>
+            <button id="uploadBtn" onclick="uploadFolder()" disabled>⬆️ Upload Documents</button>
             <button id="clearBtn" onclick="clearUploads()" style="display: none;">🗑️ Clear Uploads</button>
         </div>
 
@@ -60,7 +65,7 @@
 
     <div class="loading" id="loading" style="display: none;">
         <div class="spinner"></div>
-        <p>Searching through PDFs...</p>
+        <p>Searching through documents...</p>
     </div>
 
     <div class="error" id="error" style="display: none;"></div>
