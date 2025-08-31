@@ -1,25 +1,26 @@
-FROM eclipse-temurin:17-jdk-alpine
+FROM maven:3.9.4-eclipse-temurin-17 as build
 
 WORKDIR /app
 
-# Copy Maven wrapper and pom.xml
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
-
-# Make mvnw executable (important for Linux containers)
-RUN chmod +x ./mvnw
+# Copy pom.xml first for better Docker layer caching
+COPY pom.xml .
 
 # Download dependencies
-RUN ./mvnw dependency:go-offline -B
+RUN mvn dependency:go-offline -B
 
 # Copy source code
 COPY src ./src
 
 # Build application
-RUN ./mvnw clean package -DskipTests -B
+RUN mvn clean package -DskipTests -B
 
-# Find and copy the jar file (dynamic approach)
-RUN find target -name "*.jar" -exec cp {} app.jar \;
+# Runtime stage
+FROM eclipse-temurin:17-jre-alpine
+
+WORKDIR /app
+
+# Copy jar from build stage
+COPY --from=build /app/target/*.jar app.jar
 
 # Expose port
 EXPOSE 8080
